@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 Irmãoz Móveis</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#fff9e6;color:#333;line-height:1.5}
+header{background:linear-gradient(135deg,#1a252f,#2c3e50);color:#fff;text-align:center;padding:2.5rem 1rem}
+header h1{font-size:2.4rem;margin-bottom:.3rem}
+header p{font-size:1.1rem;color:#bdc3c7}
+.badge-promo{display:inline-block;background:#e74c3c;color:#fff;font-size:.8rem;font-weight:700;padding:.3rem .8rem;border-radius:20px;margin-top:.8rem}
+nav{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
+nav ul{display:flex;justify-content:center;list-style:none;padding:.8rem;gap:1.5rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:#2c3e50;font-weight:600;font-size:.9rem}
+.container{max-width:1200px;margin:0 auto;padding:0 1rem}
+section{padding:2.5rem 0}
+h2{text-align:center;margin-bottom:.5rem;color:#2c3e50;font-size:1.8rem}
+.section-subtitle{text-align:center;color:#7f8c8d;margin-bottom:2rem}
+.beneficios{background:#fff;border-radius:14px;padding:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;box-shadow:0 3px 15px rgba(0,0,0,.05)}
+.beneficio{text-align:center;padding:.8rem}
+.beneficio .icone{font-size:2rem}
+.beneficio h3{font-size:1rem;color:#2c3e50}
+.beneficio p{font-size:.85rem;color:#7f8c8d}
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 3px 15px rgba(0,0,0,.07);display:flex;flex-direction:column;transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card-img-wrap{position:relative;height:210px;overflow:hidden;background:#eee;cursor:pointer}
+.card img.main-img{width:100%;height:100%;object-fit:cover}
+.card-badge{position:absolute;top:10px;left:10px;background:#e74c3c;color:#fff;font-size:.7rem;font-weight:700;padding:.25rem .6rem;border-radius:5px;z-index:2}
+.card-body{padding:1.2rem;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:1.15rem;color:#2c3e50;margin-bottom:.3rem}
+.card .descricao{font-size:.85rem;color:#7f8c8d;margin-bottom:.6rem;flex:1}
+.card .preco{color:#e67e22;font-size:1.35rem;font-weight:700;margin-bottom:.8rem}
+.card .preco small{font-size:.8rem;color:#95a5a6;font-weight:500;display:block}
+.btn-comprar{display:block;text-align:center;background:#25D366;color:#fff;padding:.8rem;border-radius:50px;text-decoration:none;font-weight:600}
+.btn-comprar:hover{background:#1ebe57}
+.contato-box{background:linear-gradient(135deg,#27ae60,#219653);color:#fff;border-radius:14px;padding:2rem;text-align:center}
+.btn-whatsapp-grande{display:inline-block;background:#fff;color:#25D366;padding:.9rem 2rem;border-radius:50px;text-decoration:none;font-weight:700}
+footer{background:#1a252f;color:#bdc3c7;text-align:center;padding:1.5rem;margin-top:1.5rem}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;text-decoration:none;box-shadow:0 5px 18px rgba(37,211,102,.5);z-index:999}
+.galeria-mini{display:flex;gap:5px;margin-top:8px;justify-content:center;flex-wrap:wrap}
+.galeria-mini img{width:44px;height:44px;object-fit:cover;border-radius:5px;border:2px solid #eee;cursor:pointer}
+.galeria-mini img.active,.galeria-mini img:hover{border-color:#27ae60}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9999;align-items:center;justify-content:center;flex-direction:column}
+.lightbox.active{display:flex}
+.lightbox-img{max-width:92vw;max-height:75vh;object-fit:contain;border-radius:6px}
+.lightbox-close{position:absolute;top:15px;right:20px;color:#fff;font-size:2.2rem;cursor:pointer;background:none;border:none}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+.lightbox-prev{left:12px}.lightbox-next{right:12px}
+.lightbox-counter{color:rgba(255,255,255,.8);margin-top:12px}
+.lightbox-thumbs{display:flex;gap:6px;margin-top:10px;justify-content:center;flex-wrap:wrap}
+.lightbox-thumbs img{width:50px;height:50px;object-fit:cover;border-radius:5px;border:2px solid transparent;cursor:pointer;opacity:.7}
+.lightbox-thumbs img.active,.lightbox-thumbs img:hover{border-color:#27ae60;opacity:1}
+</style>
+</head>
+<body>
+<header>
+<h1>3 Irmãoz Móveis</h1>
+<p>Transformando sua casa com estilo, conforto e os melhores preços!</p>
+<div class="badge-promo">🚚 FRETE + MONTAGEM GRÁTIS</div>
+</header>
+<nav>
+<ul>
+<li><a href="#catalogo">Catálogo</a></li>
+<li><a href="#beneficios">Vantagens</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
+<div class="container">
+<section id="beneficios">
+<h2>Por que comprar conosco?</h2>
+<p class="section-subtitle">Vantagens exclusivas</p>
+<div class="beneficios">
+<div class="beneficio"><div class="icone">🚚</div><h3>Frete Grátis</h3><p>Na região</p></div>
+<div class="beneficio"><div class="icone">🛠️</div><h3>Montagem Grátis</h3><p>Na sua casa*</p></div>
+<div class="beneficio"><div class="icone">⭐</div><h3>Qualidade</h3><p>Materiais de 1ª linha</p></div>
+<div class="beneficio"><div class="icone">💬</div><h3>WhatsApp</h3><p>Atendimento rápido</p></div>
+</div>
+</section>
+<section id="catalogo">
+<h2>Nosso Catálogo</h2>
+<p class="section-subtitle">Clique nas fotos para ampliar • Arraste para trocar</p>
+<div class="catalog">
+
+<!-- Sofá -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['sofa-1.jpg','sofa-2.jpg','sofa-3.jpg'],0)">
+<img src="sofa-1.jpg" class="main-img" id="msofa">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Sofá Retrátil Reclinável</h3>
+<p class="descricao">2,05m × 1,05m × 1,03m (fechado) / 1,35m (aberto)<br>Bege veludo • Marrom veludo • Preto suede</p>
+<p class="preco">R$ 1.399,00<small>Frete Grátis</small></p>
+<div class="galeria-mini">
+<img src="sofa-1.jpg" class="active" onclick="event.stopPropagation();changeMain('msofa',this);openLightbox(['sofa-1.jpg','sofa-2.jpg','sofa-3.jpg'],0)">
+<img src="sofa-2.jpg" onclick="event.stopPropagation();changeMain('msofa',this);openLightbox(['sofa-1.jpg','sofa-2.jpg','sofa-3.jpg'],1)">
+<img src="sofa-3.jpg" onclick="event.stopPropagation();changeMain('msofa',this);openLightbox(['sofa-1.jpg','sofa-2.jpg','sofa-3.jpg'],2)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20o%20Sofá%20Retrátil%20Reclinável%20por%20R$%201.399." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Balcão Pia -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['balcao-pia-1.jpg','balcao-pia-2.jpg','balcao-pia-3.jpg','balcao-pia-4.jpg'],0)">
+<img src="balcao-pia-1.jpg" class="main-img" id="mbalc">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Balcão de Pia</h3>
+<p class="descricao">1,20m × 0,89m × 0,50m<br>Corrediças telescópicas • 2 portas + 3 gavetas</p>
+<p class="preco">R$ 380,00<small>Montado + Frete e Montagem Grátis</small></p>
+<div class="galeria-mini">
+<img src="balcao-pia-1.jpg" class="active" onclick="event.stopPropagation();changeMain('mbalc',this);openLightbox(['balcao-pia-1.jpg','balcao-pia-2.jpg','balcao-pia-3.jpg','balcao-pia-4.jpg'],0)">
+<img src="balcao-pia-2.jpg" onclick="event.stopPropagation();changeMain('mbalc',this);openLightbox(['balcao-pia-1.jpg','balcao-pia-2.jpg','balcao-pia-3.jpg','balcao-pia-4.jpg'],1)">
+<img src="balcao-pia-3.jpg" onclick="event.stopPropagation();changeMain('mbalc',this);openLightbox(['balcao-pia-1.jpg','balcao-pia-2.jpg','balcao-pia-3.jpg','balcao-pia-4.jpg'],2)">
+<img src="balcao-pia-4.jpg" onclick="event.stopPropagation();changeMain('mbalc',this);openLightbox(['balcao-pia-1.jpg','balcao-pia-2.jpg','balcao-pia-3.jpg','balcao-pia-4.jpg'],3)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20o%20Balcão%20de%20Pia%20por%20R$%20380." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Balcão Forno -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['balcao-forno-1.jpg','balcao-forno-2.jpg','balcao-forno-3.jpg','balcao-forno-4.jpg'],0)">
+<img src="balcao-forno-1.jpg" class="main-img" id="mforno">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Balcão Forno e Micro</h3>
+<p class="descricao">0,60m × 1,07m × 0,40m<br>Nichos para forno e micro • 2 portas</p>
+<p class="preco">R$ 359,00<small>Frete e Montagem Grátis</small></p>
+<div class="galeria-mini">
+<img src="balcao-forno-1.jpg" class="active" onclick="event.stopPropagation();changeMain('mforno',this);openLightbox(['balcao-forno-1.jpg','balcao-forno-2.jpg','balcao-forno-3.jpg','balcao-forno-4.jpg'],0)">
+<img src="balcao-forno-2.jpg" onclick="event.stopPropagation();changeMain('mforno',this);openLightbox(['balcao-forno-1.jpg','balcao-forno-2.jpg','balcao-forno-3.jpg','balcao-forno-4.jpg'],1)">
+<img src="balcao-forno-3.jpg" onclick="event.stopPropagation();changeMain('mforno',this);openLightbox(['balcao-forno-1.jpg','balcao-forno-2.jpg','balcao-forno-3.jpg','balcao-forno-4.jpg'],2)">
+<img src="balcao-forno-4.jpg" onclick="event.stopPropagation();changeMain('mforno',this);openLightbox(['balcao-forno-1.jpg','balcao-forno-2.jpg','balcao-forno-3.jpg','balcao-forno-4.jpg'],3)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20o%20Balcão%20Forno%20e%20Micro%20por%20R$%20359." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Roma -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['roupeiro-roma-1.jpg','roupeiro-roma-2.jpg','roupeiro-roma-3.jpg','roupeiro-roma-4.jpg'],0)">
+<img src="roupeiro-roma-1.jpg" class="main-img" id="mroma">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Roupeiro Roma 6 Portas</h3>
+<p class="descricao">1,38m × 1,80m × 0,38m<br>6 portas + 2 gavetas • Entrega montado</p>
+<p class="preco">R$ 899,00<small>Montado + Frete Grátis<br><span style="color:#e74c3c;font-size:0.75rem">⚠️ Não sobe escada • Não montamos na casa</span></small></p>
+<div class="galeria-mini">
+<img src="roupeiro-roma-1.jpg" class="active" onclick="event.stopPropagation();changeMain('mroma',this);openLightbox(['roupeiro-roma-1.jpg','roupeiro-roma-2.jpg','roupeiro-roma-3.jpg','roupeiro-roma-4.jpg'],0)">
+<img src="roupeiro-roma-2.jpg" onclick="event.stopPropagation();changeMain('mroma',this);openLightbox(['roupeiro-roma-1.jpg','roupeiro-roma-2.jpg','roupeiro-roma-3.jpg','roupeiro-roma-4.jpg'],1)">
+<img src="roupeiro-roma-3.jpg" onclick="event.stopPropagation();changeMain('mroma',this);openLightbox(['roupeiro-roma-1.jpg','roupeiro-roma-2.jpg','roupeiro-roma-3.jpg','roupeiro-roma-4.jpg'],2)">
+<img src="roupeiro-roma-4.jpg" onclick="event.stopPropagation();changeMain('mroma',this);openLightbox(['roupeiro-roma-1.jpg','roupeiro-roma-2.jpg','roupeiro-roma-3.jpg','roupeiro-roma-4.jpg'],3)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20o%20Roupeiro%20Roma%20por%20R$%20899." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Berna -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['berna-1.jpg','berna-2.jpg'],0)">
+<img src="berna-1.jpg" class="main-img" id="mberna">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Roupeiro Berna 6 Portas</h3>
+<p class="descricao">1,72m × 2,98m × 0,42m<br>6 portas + 3 gavetas • Somente na caixa</p>
+<p class="preco">R$ 1.199,00<small>Somente na caixa</small></p>
+<div class="galeria-mini">
+<img src="berna-1.jpg" class="active" onclick="event.stopPropagation();changeMain('mberna',this);openLightbox(['berna-1.jpg','berna-2.jpg'],0)">
+<img src="berna-2.jpg" onclick="event.stopPropagation();changeMain('mberna',this);openLightbox(['berna-1.jpg','berna-2.jpg'],1)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20o%20Roupeiro%20Berna%20por%20R$%201.199." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Cozinha Lumi -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['cozinha-lumi.jpg'],0)">
+<img src="cozinha-lumi.jpg" class="main-img" id="mlumi">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Cozinha Lumi</h3>
+<p class="descricao">2,31m × 2,10m × 0,50m<br>Completa • Somente na caixa</p>
+<p class="preco">R$ 1.499,00<small>Frete Grátis • Somente na caixa</small></p>
+<div class="galeria-mini">
+<img src="cozinha-lumi.jpg" class="active" onclick="event.stopPropagation();openLightbox(['cozinha-lumi.jpg'],0)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20a%20Cozinha%20Lumi%20por%20R$%201.499." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Apolo -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['apolo.jpg'],0)">
+<img src="apolo.jpg" class="main-img" id="mapolo">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Roupeiro Apolo</h3>
+<p class="descricao">1,83m × 2,00m × 0,47m<br>Sem espelho R$869 | Com espelho R$1.000 • Na caixa</p>
+<p class="preco">R$ 869 / R$ 1.000<small>Frete Grátis • Somente na caixa</small></p>
+<div class="galeria-mini">
+<img src="apolo.jpg" class="active" onclick="event.stopPropagation();openLightbox(['apolo.jpg'],0)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20o%20Roupeiro%20Apolo." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Penteadeira -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['penteadeira-1.jpg','penteadeira-2.jpg','penteadeira-3.jpg','penteadeira-4.jpg','penteadeira-5.jpg','penteadeira-6.jpg'],0)">
+<img src="penteadeira-1.jpg" class="main-img" id="mpent">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Penteadeira Los Angeles</h3>
+<p class="descricao">0,91m × 1,43m × 0,44m<br>Espelho com luzes • 3 gavetas</p>
+<p class="preco">R$ 639,00<small>Frete e Montagem Grátis</small></p>
+<div class="galeria-mini">
+<img src="penteadeira-1.jpg" class="active" onclick="event.stopPropagation();changeMain('mpent',this);openLightbox(['penteadeira-1.jpg','penteadeira-2.jpg','penteadeira-3.jpg','penteadeira-4.jpg','penteadeira-5.jpg','penteadeira-6.jpg'],0)">
+<img src="penteadeira-2.jpg" onclick="event.stopPropagation();changeMain('mpent',this);openLightbox(['penteadeira-1.jpg','penteadeira-2.jpg','penteadeira-3.jpg','penteadeira-4.jpg','penteadeira-5.jpg','penteadeira-6.jpg'],1)">
+<img src="penteadeira-3.jpg" onclick="event.stopPropagation();changeMain('mpent',this);openLightbox(['penteadeira-1.jpg','penteadeira-2.jpg','penteadeira-3.jpg','penteadeira-4.jpg','penteadeira-5.jpg','penteadeira-6.jpg'],2)">
+<img src="penteadeira-4.jpg" onclick="event.stopPropagation();changeMain('mpent',this);openLightbox(['penteadeira-1.jpg','penteadeira-2.jpg','penteadeira-3.jpg','penteadeira-4.jpg','penteadeira-5.jpg','penteadeira-6.jpg'],3)">
+<img src="penteadeira-5.jpg" onclick="event.stopPropagation();changeMain('mpent',this);openLightbox(['penteadeira-1.jpg','penteadeira-2.jpg','penteadeira-3.jpg','penteadeira-4.jpg','penteadeira-5.jpg','penteadeira-6.jpg'],4)">
+<img src="penteadeira-6.jpg" onclick="event.stopPropagation();changeMain('mpent',this);openLightbox(['penteadeira-1.jpg','penteadeira-2.jpg','penteadeira-3.jpg','penteadeira-4.jpg','penteadeira-5.jpg','penteadeira-6.jpg'],5)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20a%20Penteadeira%20Los%20Angeles%20por%20R$%20639." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Mesa -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['mesa-1.jpg','mesa-2.jpg','mesa-3.jpg','mesa-4.jpg','mesa-5.jpg','mesa-6.jpg'],0)">
+<img src="mesa-1.jpg" class="main-img" id="mmesa">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Mesa 4 Cadeiras Vidro Kappesberg</h3>
+<p class="descricao">1,20m × 0,80m<br>Tampo de vidro • 4 cadeiras estofadas</p>
+<p class="preco">R$ 1.699,00<small>Conjunto completo</small></p>
+<div class="galeria-mini">
+<img src="mesa-1.jpg" class="active" onclick="event.stopPropagation();changeMain('mmesa',this);openLightbox(['mesa-1.jpg','mesa-2.jpg','mesa-3.jpg','mesa-4.jpg','mesa-5.jpg','mesa-6.jpg'],0)">
+<img src="mesa-2.jpg" onclick="event.stopPropagation();changeMain('mmesa',this);openLightbox(['mesa-1.jpg','mesa-2.jpg','mesa-3.jpg','mesa-4.jpg','mesa-5.jpg','mesa-6.jpg'],1)">
+<img src="mesa-3.jpg" onclick="event.stopPropagation();changeMain('mmesa',this);openLightbox(['mesa-1.jpg','mesa-2.jpg','mesa-3.jpg','mesa-4.jpg','mesa-5.jpg','mesa-6.jpg'],2)">
+<img src="mesa-4.jpg" onclick="event.stopPropagation();changeMain('mmesa',this);openLightbox(['mesa-1.jpg','mesa-2.jpg','mesa-3.jpg','mesa-4.jpg','mesa-5.jpg','mesa-6.jpg'],3)">
+<img src="mesa-5.jpg" onclick="event.stopPropagation();changeMain('mmesa',this);openLightbox(['mesa-1.jpg','mesa-2.jpg','mesa-3.jpg','mesa-4.jpg','mesa-5.jpg','mesa-6.jpg'],4)">
+<img src="mesa-6.jpg" onclick="event.stopPropagation();changeMain('mmesa',this);openLightbox(['mesa-1.jpg','mesa-2.jpg','mesa-3.jpg','mesa-4.jpg','mesa-5.jpg','mesa-6.jpg'],5)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20a%20Mesa%204%20Cadeiras%20Kappesberg%20por%20R$%201.699." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Cozinha Completa -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['cozinha-comp-1.jpg','cozinha-comp-2.jpg','cozinha-comp-3.jpg','cozinha-comp-4.jpg'],0)">
+<img src="cozinha-comp-1.jpg" class="main-img" id="mcc">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Cozinha Completa</h3>
+<p class="descricao">2,15m × 2,00m<br>Completa</p>
+<p class="preco">R$ 1.450,00<small>Frete e Montagem Grátis</small></p>
+<div class="galeria-mini">
+<img src="cozinha-comp-1.jpg" class="active" onclick="event.stopPropagation();changeMain('mcc',this);openLightbox(['cozinha-comp-1.jpg','cozinha-comp-2.jpg','cozinha-comp-3.jpg','cozinha-comp-4.jpg'],0)">
+<img src="cozinha-comp-2.jpg" onclick="event.stopPropagation();changeMain('mcc',this);openLightbox(['cozinha-comp-1.jpg','cozinha-comp-2.jpg','cozinha-comp-3.jpg','cozinha-comp-4.jpg'],1)">
+<img src="cozinha-comp-3.jpg" onclick="event.stopPropagation();changeMain('mcc',this);openLightbox(['cozinha-comp-1.jpg','cozinha-comp-2.jpg','cozinha-comp-3.jpg','cozinha-comp-4.jpg'],2)">
+<img src="cozinha-comp-4.jpg" onclick="event.stopPropagation();changeMain('mcc',this);openLightbox(['cozinha-comp-1.jpg','cozinha-comp-2.jpg','cozinha-comp-3.jpg','cozinha-comp-4.jpg'],3)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20a%20Cozinha%20Completa%20por%20R$%201.450." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Poltrona -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['poltrona-1.jpg','poltrona-2.jpg','poltrona-3.jpg','poltrona-4.jpg'],0)">
+<img src="poltrona-1.jpg" class="main-img" id="mpol">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Poltrona Papai</h3>
+<p class="descricao">0,78m × 1,03m × 0,74m (fechado) / 1,36m (aberto)<br>Reclinável</p>
+<p class="preco">R$ 849,00<small></small></p>
+<div class="galeria-mini">
+<img src="poltrona-1.jpg" class="active" onclick="event.stopPropagation();changeMain('mpol',this);openLightbox(['poltrona-1.jpg','poltrona-2.jpg','poltrona-3.jpg','poltrona-4.jpg'],0)">
+<img src="poltrona-2.jpg" onclick="event.stopPropagation();changeMain('mpol',this);openLightbox(['poltrona-1.jpg','poltrona-2.jpg','poltrona-3.jpg','poltrona-4.jpg'],1)">
+<img src="poltrona-3.jpg" onclick="event.stopPropagation();changeMain('mpol',this);openLightbox(['poltrona-1.jpg','poltrona-2.jpg','poltrona-3.jpg','poltrona-4.jpg'],2)">
+<img src="poltrona-4.jpg" onclick="event.stopPropagation();changeMain('mpol',this);openLightbox(['poltrona-1.jpg','poltrona-2.jpg','poltrona-3.jpg','poltrona-4.jpg'],3)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20a%20Poltrona%20Papai%20por%20R$%20849." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+<!-- Cômoda -->
+<div class="card">
+<div class="card-img-wrap" onclick="openLightbox(['comoda-1.jpg','comoda-2.jpg','comoda-3.jpg','comoda-4.jpg','comoda-5.jpg'],0)">
+<img src="comoda-1.jpg" class="main-img" id="mcom">
+<span class="card-badge">PROMOÇÃO</span>
+</div>
+<div class="card-body">
+<h3>Cômoda Pintura UV</h3>
+<p class="descricao">0,90m × 0,93m × 0,40m<br>1 porta + 4 gavetas • Corrediças telescópicas</p>
+<p class="preco">R$ 539,00<small>Frete e Montagem Grátis</small></p>
+<div class="galeria-mini">
+<img src="comoda-1.jpg" class="active" onclick="event.stopPropagation();changeMain('mcom',this);openLightbox(['comoda-1.jpg','comoda-2.jpg','comoda-3.jpg','comoda-4.jpg','comoda-5.jpg'],0)">
+<img src="comoda-2.jpg" onclick="event.stopPropagation();changeMain('mcom',this);openLightbox(['comoda-1.jpg','comoda-2.jpg','comoda-3.jpg','comoda-4.jpg','comoda-5.jpg'],1)">
+<img src="comoda-3.jpg" onclick="event.stopPropagation();changeMain('mcom',this);openLightbox(['comoda-1.jpg','comoda-2.jpg','comoda-3.jpg','comoda-4.jpg','comoda-5.jpg'],2)">
+<img src="comoda-4.jpg" onclick="event.stopPropagation();changeMain('mcom',this);openLightbox(['comoda-1.jpg','comoda-2.jpg','comoda-3.jpg','comoda-4.jpg','comoda-5.jpg'],3)">
+<img src="comoda-5.jpg" onclick="event.stopPropagation();changeMain('mcom',this);openLightbox(['comoda-1.jpg','comoda-2.jpg','comoda-3.jpg','comoda-4.jpg','comoda-5.jpg'],4)">
+</div><br>
+<a href="https://wa.me/5551994874559?text=Olá!%20Gostaria%20de%20comprar%20a%20Cômoda%20Pintura%20UV%20por%20R$%20539." target="_blank" class="btn-comprar">Comprar Agora</a>
+</div></div>
+
+</div>
+</section>
+<section id="contato">
+<div class="contato-box">
+<h2>Fale Conosco</h2>
+<p>Peça pelo WhatsApp</p>
+<a href="https://wa.me/5551994874559?text=Olá!%20Vim%20pelo%20site." target="_blank" class="btn-whatsapp-grande">💬 Chamar no WhatsApp</a>
+</div>
+</section>
+</div>
+<footer>
+<p>&copy; 2026 3 Irmãoz Móveis</p>
+<p style="font-size:.85rem;margin-top:.4rem">WhatsApp: (51) 99487-4559</p>
+</footer>
+<a href="https://wa.me/5551994874559" class="whatsapp-float" target="_blank">💬</a>
+<div class="lightbox" id="lightbox">
+<button class="lightbox-close" onclick="closeLightbox()">×</button>
+<button class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">‹</button>
+<img class="lightbox-img" id="lightbox-img" src="">
+<button class="lightbox-nav lightbox-next" onclick="navLightbox(1)">›</button>
+<div class="lightbox-counter" id="lightbox-counter"></div>
+<div class="lightbox-thumbs" id="lightbox-thumbs"></div>
+</div>
+<script>
+let currentImages=[],currentIndex=0,touchStartX=0;
+function changeMain(id,el){document.getElementById(id).src=el.src;el.parentElement.querySelectorAll('img').forEach(i=>i.classList.remove('active'));el.classList.add('active')}
+function openLightbox(images,index){currentImages=images;currentIndex=index;updateLightbox();document.getElementById('lightbox').classList.add('active');document.body.style.overflow='hidden'}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('active');document.body.style.overflow=''}
+function navLightbox(dir){currentIndex=(currentIndex+dir+currentImages.length)%currentImages.length;updateLightbox()}
+function updateLightbox(){document.getElementById('lightbox-img').src=currentImages[currentIndex];document.getElementById('lightbox-counter').textContent=(currentIndex+1)+' / '+currentImages.length;const t=document.getElementById('lightbox-thumbs');t.innerHTML='';currentImages.forEach((src,i)=>{const img=document.createElement('img');img.src=src;if(i===currentIndex)img.classList.add('active');img.onclick=()=>{currentIndex=i;updateLightbox()};t.appendChild(img)})}
+document.addEventListener('keydown',e=>{if(!document.getElementById('lightbox').classList.contains('active'))return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')navLightbox(-1);if(e.key==='ArrowRight')navLightbox(1)});
+const lb=document.getElementById('lightbox');
+lb.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+lb.addEventListener('touchend',e=>{const d=touchStartX-e.changedTouches[0].screenX;if(Math.abs(d)>50){if(d>0)navLightbox(1);else navLightbox(-1)}},{passive:true});
+lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox()});
+</script>
+</body>
+</html>
